@@ -564,6 +564,38 @@
             }
         }
 
+        /* 1080p screens (accounting for browser chrome ~900-950px viewport height) */
+        @media (max-height: 950px) {
+            .main {
+                gap: clamp(12px, 2vh, 20px);
+                padding: clamp(8px, 2vh, 24px) 0;
+            }
+
+            .hero-title {
+                font-size: clamp(28px, 4.5vw, 60px);
+            }
+
+            .hero-description {
+                font-size: clamp(13px, 1.1vw, 16px);
+            }
+
+            .hubspot-form-wrapper {
+                margin-top: clamp(4px, 1vh, 12px);
+            }
+
+            .hsfc-TextInput,
+            .custom-hubspot-form input,
+            .custom-hubspot-form select {
+                height: 40px !important;
+            }
+
+            .hsfc-Button,
+            .custom-hubspot-form .hs-button,
+            .custom-hubspot-form button[type="submit"] {
+                padding: 8px 32px !important;
+            }
+        }
+
         /* Small height screens */
         @media (max-height: 700px) {
             .main {
