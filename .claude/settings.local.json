@@ -6,7 +6,29 @@
       "Bash(git remote add:*)",
       "Bash(git add:*)",
       "Bash(git commit:*)",
-      "Bash(git push:*)"
+      "Bash(git push:*)",
+      "Bash(gh auth:*)",
+      "Bash(cat:*)",
+      "mcp__figma__get_figma_data",
+      "mcp__figma__download_figma_images",
+      "Bash(python3 -m http.server:*)",
+      "WebSearch",
+      "WebFetch(domain:docs.sevalla.com)",
+      "WebFetch(domain:gist.github.com)",
+      "WebFetch(domain:share-eu1.hsforms.com)",
+      "WebFetch(domain:js-eu1.hsforms.net)",
+      "WebFetch(domain:api.hsforms.com)",
+      "WebFetch(domain:forms-eu1.hsforms.com)",
+      "WebFetch(domain:api-eu1.hubspot.com)",
+      "WebFetch(domain:knowledge.hubspot.com)",
+      "WebFetch(domain:legacydocs.hubspot.com)",
+      "WebFetch(domain:developers.hubspot.com)",
+      "WebFetch(domain:community.hubspot.com)",
+      "WebFetch(domain:bootstrapcreative.com)"
     ]
-  }
+  },
+  "enableAllProjectMcpServers": true,
+  "enabledMcpjsonServers": [
+    "figma"
+  ]
 }

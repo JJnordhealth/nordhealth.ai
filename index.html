@@ -30,7 +30,20 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
+    <!-- Preconnect to HubSpot for faster form loading -->
+    <link rel="preconnect" href="https://js-eu1.hsforms.net">
+    <link rel="preconnect" href="https://forms-eu1.hsforms.com">
+    <link rel="preconnect" href="https://js-eu1.hs-scripts.com">
+    <link rel="dns-prefetch" href="https://js-eu1.hsforms.net">
+    <link rel="preload" href="https://js-eu1.hsforms.net/forms/embed/v2.js" as="script">
+
     <title>Nordhealth AI - Coming Soon</title>
+
+    <!-- HubSpot Form Script - loaded early for speed -->
+    <script src="//js-eu1.hsforms.net/forms/embed/v2.js" async></script>
+
+    <!-- HubSpot Tracking Code -->
+    <script type="text/javascript" id="hs-script-loader" async defer src="//js-eu1.hs-scripts.com/144062425.js"></script>
 
     <style>
         @font-face {
@@ -159,7 +172,8 @@
             text-align: center;
             gap: clamp(16px, 2.5vh, 28px);
             padding: clamp(16px, 3vh, 32px) 0;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
         }
 
         /* Hero */
@@ -194,24 +208,87 @@
             max-width: 800px;
         }
 
-        /* Form */
-        .waitlist-form {
-            display: flex;
-            flex-direction: column;
-            gap: clamp(12px, 1.5vh, 16px);
+        /* HubSpot Form Wrapper */
+        .hubspot-form-wrapper {
             width: 100%;
             max-width: 358px;
             margin-top: clamp(8px, 1.5vh, 16px);
+            min-height: 200px;
         }
 
-        .form-group {
+        /* Form Loading Animation - reserves exact form space */
+        .form-loader {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 220px;
+            width: 100%;
+            background: transparent;
+            transition: opacity 0.3s ease;
+            z-index: 2;
+        }
+
+        .form-loader__spinner {
+            width: 28px;
+            height: 28px;
+            border: 2.5px solid rgba(53, 89, 199, 0.12);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 0.4s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Form hidden until ready */
+        .hubspot-form-wrapper {
+            position: relative;
+        }
+
+        .custom-hubspot-form {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .custom-hubspot-form.form-visible {
+            opacity: 1;
+        }
+
+        .form-loader.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Custom HubSpot Form Styling (with css: "" to strip defaults) */
+        .custom-hubspot-form {
+            font-family: var(--font-body);
+        }
+
+        .custom-hubspot-form form {
+            display: flex;
+            flex-direction: column;
+            gap: clamp(12px, 1.5vh, 16px);
+        }
+
+        .custom-hubspot-form fieldset {
+            border: none;
+            padding: 0;
+            margin: 0;
+            max-width: 100%;
+        }
+
+        .custom-hubspot-form .hs-form-field {
             display: flex;
             flex-direction: column;
             gap: 8px;
-            text-align: left;
         }
 
-        .form-label {
+        .custom-hubspot-form label {
             font-family: var(--font-body);
             font-size: 14px;
             font-weight: 600;
@@ -219,105 +296,219 @@
             color: var(--color-dark);
         }
 
-        .form-input,
-        .form-select {
+        .custom-hubspot-form label .hs-form-required {
+            color: var(--color-primary);
+            margin-left: 2px;
+        }
+
+        .custom-hubspot-form .input,
+        .custom-hubspot-form .hs-input,
+        .custom-hubspot-form input[type="text"],
+        .custom-hubspot-form input[type="email"],
+        .custom-hubspot-form input[type="tel"],
+        .custom-hubspot-form select,
+        .custom-hubspot-form textarea {
             width: 100%;
             height: 44px;
             padding: 0 12px;
             font-family: var(--font-body);
             font-size: 14px;
             line-height: 1.5;
-            color: var(--color-primary);
-            background-color: transparent;
+            color: var(--color-dark);
+            background-color: rgba(255, 255, 255, 0.6);
             border: 1px solid var(--color-primary);
             border-radius: 3px;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: all 0.2s ease;
+            box-sizing: border-box;
         }
 
-        .form-input::placeholder {
+        .custom-hubspot-form input::placeholder,
+        .custom-hubspot-form textarea::placeholder {
             color: var(--color-primary);
             opacity: 0.6;
         }
 
-        .form-input:focus,
-        .form-select:focus {
+        .custom-hubspot-form .hs-input:focus,
+        .custom-hubspot-form input:focus,
+        .custom-hubspot-form select:focus,
+        .custom-hubspot-form textarea:focus {
             outline: none;
             border-color: var(--color-primary);
             box-shadow: 0 0 0 3px rgba(53, 89, 199, 0.15);
+            background-color: rgba(255, 255, 255, 0.9);
         }
 
-        .form-select {
+        .custom-hubspot-form select {
             appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%233559C7' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%233559C7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
-            background-position: right 12px center;
-            padding-right: 32px;
+            background-position: right 14px center;
+            background-size: 10px;
+            padding-right: 36px;
             cursor: pointer;
+            background-color: rgba(255, 255, 255, 0.6);
         }
 
-        .form-select option {
-            color: var(--color-dark);
+        .custom-hubspot-form select:hover {
+            background-color: rgba(255, 255, 255, 0.8);
         }
 
-        .waitlist-form .btn {
-            width: 200px;
-            align-self: center;
+        .custom-hubspot-form .hs-fieldtype-textarea textarea {
+            height: auto;
+            min-height: 100px;
+            padding: 12px;
+            resize: vertical;
+        }
+
+        .custom-hubspot-form .actions {
+            display: flex;
+            justify-content: center;
             margin-top: clamp(8px, 1vh, 16px);
+        }
+
+        .custom-hubspot-form .hs-button,
+        .custom-hubspot-form input[type="submit"],
+        .custom-hubspot-form button[type="submit"] {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 200px;
+            padding: clamp(10px, 1.2vh, 14px) clamp(24px, 3vw, 40px);
+            font-family: var(--font-body);
+            font-size: clamp(14px, 1vw, 16px);
+            font-weight: 600;
+            line-height: 1.5;
+            text-decoration: none;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .custom-hubspot-form .hs-button:hover,
+        .custom-hubspot-form input[type="submit"]:hover,
+        .custom-hubspot-form button[type="submit"]:hover {
+            background-color: var(--color-primary-hover);
+        }
+
+        .custom-hubspot-form .hs-button:active,
+        .custom-hubspot-form input[type="submit"]:active,
+        .custom-hubspot-form button[type="submit"]:active {
+            transform: scale(0.98);
+        }
+
+        /* Position field errors to the right */
+        .hsfc-EmailField,
+        .hsfc-DropdownField,
+        .hsfc-TextField {
+            position: relative !important;
+        }
+
+        .hsfc-ErrorAlert {
+            position: absolute !important;
+            right: -8px !important;
+            top: 50% !important;
+            transform: translateX(100%) translateY(-50%) !important;
+            white-space: nowrap !important;
+            color: #dc3545 !important;
+            font-size: 11px !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            background: transparent !important;
+        }
+
+        /* Hide the global "Please complete all required fields" message */
+        .hsfc-NavigationRow__Alerts {
+            display: none !important;
+        }
+
+        /* On smaller screens, show error below field */
+        @media (max-width: 600px) {
+            .hsfc-ErrorAlert {
+                position: static !important;
+                transform: none !important;
+                margin-top: 4px !important;
+            }
+        }
+
+        .custom-hubspot-form .hs-main-font-element {
+            font-family: var(--font-body);
+        }
+
+        .custom-hubspot-form .submitted-message {
+            font-family: var(--font-display);
+            font-size: 18px;
+            font-weight: 500;
+            color: var(--color-dark);
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* Hide HubSpot branding */
+        .custom-hubspot-form .legal-consent-container .hs-form-booleancheckbox-display,
+        .custom-hubspot-form .hubspot-link__container,
+        .custom-hubspot-form .hs-recaptcha,
+        .hubspot-form-wrapper .hbspt-form > iframe {
+            display: none;
+        }
+
+        /* Ensure inputs fill container */
+        .custom-hubspot-form .input {
+            margin-right: 0;
+        }
+
+        .custom-hubspot-form .field {
+            margin-bottom: 0;
+        }
+
+        .custom-hubspot-form .hs-form-field > .input {
+            margin-right: 0;
         }
 
         /* Footer */
         .footer {
             display: flex;
-            justify-content: space-between;
+            justify-content: center;
             align-items: center;
             flex-shrink: 0;
-            flex-wrap: wrap;
-            gap: 16px;
+            gap: clamp(16px, 3vw, 32px);
+            opacity: 0.5;
+            transition: opacity 0.2s ease;
         }
 
-        .footer-left {
-            display: flex;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: clamp(12px, 2vw, 24px);
+        .footer:hover {
+            opacity: 0.8;
         }
 
         .footer-copyright {
             font-family: var(--font-display);
-            font-size: clamp(11px, 1vw, 14px);
-            font-weight: 250;
+            font-size: clamp(12px, 1vw, 14px);
+            font-weight: 300;
             line-height: 1.5;
-            color: var(--color-primary);
+            color: var(--color-dark);
         }
 
         .footer-links {
             display: flex;
-            gap: clamp(12px, 2vw, 24px);
+            gap: clamp(16px, 2vw, 24px);
         }
 
         .footer-link {
             font-family: var(--font-display);
-            font-size: clamp(11px, 1vw, 14px);
+            font-size: clamp(12px, 1vw, 14px);
             font-weight: 300;
             line-height: 1.5;
-            color: var(--color-primary);
+            color: var(--color-dark);
             text-decoration: none;
             transition: opacity 0.2s ease;
         }
 
         .footer-link:hover {
-            opacity: 0.7;
-        }
-
-        .footer-social {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .footer-social img {
-            height: 24px;
-            width: auto;
+            opacity: 0.6;
         }
 
         /* Accessibility */
@@ -414,17 +605,6 @@
             .header .btn {
                 display: none;
             }
-
-            .footer {
-                flex-direction: column;
-                align-items: center;
-                text-align: center;
-            }
-
-            .footer-left {
-                flex-direction: column;
-                align-items: center;
-            }
         }
 
         /* Mobile */
@@ -439,11 +619,6 @@
 
             .waitlist-form .btn {
                 width: 100%;
-            }
-
-            .footer-links {
-                flex-wrap: wrap;
-                justify-content: center;
             }
         }
 
@@ -475,7 +650,7 @@
                 <img src="/assets/nordhealth-icon.svg" alt="" class="logo__icon" width="27" height="27">
                 <span class="logo__text">nordhealth</span>
             </a>
-            <a href="#waitlist-form" class="btn btn-primary">Join waitlist</a>
+            <a href="#hubspot-form-container" class="btn btn-primary">Join waitlist</a>
         </header>
 
         <main class="main">
@@ -488,72 +663,90 @@
                 Sign up to be the first to know when it's available for you.
             </p>
 
-            <form id="waitlist-form" class="waitlist-form" action="#" method="POST" aria-label="Join the waitlist">
-                <div class="form-group">
-                    <label for="profession" class="form-label">Profession</label>
-                    <select id="profession" name="profession" class="form-select" required aria-required="true">
-                        <option value="" disabled selected>Select your profession</option>
-                        <option value="general-practice">General Practice</option>
-                        <option value="mental-health">Mental Health</option>
-                        <option value="psychologist">Psychologist</option>
-                        <option value="psychiatrist">Psychiatrist</option>
-                        <option value="physiotherapist">Physiotherapist</option>
-                        <option value="manual-therapist">Manual Therapist</option>
-                        <option value="private-doctor">Private Doctor</option>
-                        <option value="other">Other Healthcare Professional</option>
-                    </select>
+            <div id="hubspot-form-container" class="hubspot-form-wrapper">
+                <div class="form-loader" id="form-loader">
+                    <div class="form-loader__spinner"></div>
                 </div>
-                <div class="form-group">
-                    <label for="email" class="form-label">Email</label>
-                    <input type="email" id="email" name="email" class="form-input" placeholder="Enter your email" required aria-required="true" autocomplete="email">
-                </div>
-                <button type="submit" class="btn btn-primary">Join waitlist</button>
-            </form>
+            </div>
+            <script>
+                function showForm() {
+                    var loader = document.getElementById('form-loader');
+                    var form = document.querySelector('.custom-hubspot-form');
+
+                    if (loader && !loader.classList.contains('fade-out')) {
+                        loader.classList.add('fade-out');
+
+                        // Start form fade-in slightly after loader starts fading
+                        setTimeout(function() {
+                            if (form) {
+                                form.classList.add('form-visible');
+                            }
+                        }, 100);
+
+                        // Remove loader from DOM after transition completes
+                        setTimeout(function() {
+                            loader.style.display = 'none';
+                        }, 400);
+                    } else if (form && !loader) {
+                        form.classList.add('form-visible');
+                    }
+                }
+
+                function initHubSpotForm() {
+                    if (typeof hbspt !== 'undefined' && hbspt.forms) {
+                        hbspt.forms.create({
+                            region: "eu1",
+                            portalId: "144062425",
+                            formId: "aac8d0c4-cd89-4b34-98cb-1c8e9072a6ba",
+                            target: "#hubspot-form-container",
+                            css: "",
+                            cssClass: "custom-hubspot-form",
+                            onFormReady: function() {
+                                showForm();
+                            }
+                        });
+                    } else {
+                        // Script not ready yet, retry quickly
+                        setTimeout(initHubSpotForm, 20);
+                    }
+                }
+
+                // Start trying to init immediately
+                initHubSpotForm();
+
+                // Fallback timeout
+                setTimeout(showForm, 5000);
+            </script>
         </main>
 
         <footer class="footer">
-            <div class="footer-left">
-                <p class="footer-copyright">Copyright © 2022 EasyPractice. Alle rettigheder er reserveret.</p>
-                <nav class="footer-links" aria-label="Footer links">
-                    <a href="/privacy" class="footer-link">Privacy Statement</a>
-                    <a href="/terms" class="footer-link">Betingelser</a>
-                    <a href="/cookies" class="footer-link">Cookies Policy</a>
-                </nav>
-            </div>
-            <div class="footer-social" aria-label="Social media links">
-                <img src="/assets/social-links.svg" alt="Follow us on social media" width="132" height="24">
-            </div>
+            <p class="footer-copyright">© 2025 Nordhealth</p>
+            <nav class="footer-links" aria-label="Footer links">
+                <a href="https://nordhealth.com/privacy/" class="footer-link" target="_blank" rel="noopener">Privacy</a>
+                <a href="https://nordhealth.com/privacy/" class="footer-link" target="_blank" rel="noopener">Terms</a>
+            </nav>
         </footer>
     </div>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const form = document.getElementById('waitlist-form');
+        document.querySelector('a[href="#hubspot-form-container"]').addEventListener('click', function(e) {
+            e.preventDefault();
+            const container = document.getElementById('hubspot-form-container');
 
-            form.addEventListener('submit', function(e) {
-                e.preventDefault();
+            function focusFirstInput() {
+                const firstInput = container.querySelector('.custom-hubspot-form input:not([type="hidden"]):not([type="submit"]), .custom-hubspot-form select');
+                if (firstInput) {
+                    firstInput.focus();
+                    firstInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return true;
+                }
+                return false;
+            }
 
-                const profession = document.getElementById('profession').value;
-                const email = document.getElementById('email').value;
-
-                if (!profession || !email) return;
-
-                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                if (!emailRegex.test(email)) return;
-
-                console.log('Form submitted:', { profession, email });
-
-                const button = form.querySelector('button[type="submit"]');
-                const originalText = button.textContent;
-                button.textContent = 'Thank you!';
-                button.disabled = true;
-
-                setTimeout(() => {
-                    button.textContent = originalText;
-                    button.disabled = false;
-                    form.reset();
-                }, 3000);
-            });
+            // Try immediately, then retry if form hasn't loaded yet
+            if (!focusFirstInput()) {
+                setTimeout(focusFirstInput, 100);
+            }
         });
     </script>
 </body>
