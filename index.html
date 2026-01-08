@@ -355,6 +355,11 @@
             background-color: rgba(255, 255, 255, 0.8);
         }
 
+        /* Ensure HubSpot dropdown options are hidden by default */
+        .hsfc-DropdownOptions:not([style*="block"]) {
+            display: none !important;
+        }
+
         .custom-hubspot-form .hs-fieldtype-textarea textarea {
             height: auto;
             min-height: 100px;
