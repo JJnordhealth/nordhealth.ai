@@ -535,7 +535,7 @@
             <p class="hero-label">Tulossa pian</p>
             <h1 class="hero-title">Tutustu Nordhealth Noraan ensimmäisten joukossa</h1>
             <p class="hero-description">
-                Terveydenhuollon ammattilaisille kehitetty, tietoturvallinen tekoälyavustaja kliiniseen kirjaamiseen - vapauta aikasi hallinnosta hoitotyöhön. Nordhealthin, jonka ratkaisuihin luottaa yli 30 000 ammattilaista ympäri Pohjoismaita, kehittämä. Ilmoittaudu mukaan - saat tiedon ensimmäisenä ja pääset hyödyntämään Early Access -edut.
+                Terveydenhuollon ammattilaisille kehitetty, tietoturvallinen tekoälyavustaja kliiniseen kirjaamiseen - vapauta aikasi hallinnosta hoitotyöhön. Noran on kehittänyt Nordhealth, jonka ratkaisuihin luottaa jo yli 30 000 ammattilaista ympäri Pohjoismaita. Ilmoittaudu mukaan - saat tiedon ensimmäisenä ja pääset hyödyntämään Early Access -edut.
             </p>
 
             <form id="waitlist-form" class="waitlist-form" novalidate>
@@ -617,14 +617,14 @@
                 return;
             }
             if (!email || !email.includes('@')) {
-                messageEl.textContent = 'Anna kelvollinen sähköpostiosoite.';
+                messageEl.textContent = 'Ole hyvä ja anna voimassa oleva sähköpostiosoite.';
                 messageEl.className = 'form-message form-message--error';
                 return;
             }
 
             // Disable button and show loading
             submitBtn.disabled = true;
-            submitBtn.textContent = 'Lähetetään...';
+            submitBtn.textContent = 'Tietoja lähetetään...';
             messageEl.textContent = '';
             messageEl.className = 'form-message';
 
@@ -647,12 +647,12 @@
                 });
 
                 if (response.ok) {
-                    form.innerHTML = '<p class="form-success">Kiitos ilmoittautumisestasi! Olemme pian yhteydessä.</p>';
+                    form.innerHTML = '<p class="form-success">Kiitos ilmoittautumisestasi! Otamme sinuun yhteyttä pian.</p>';
                 } else {
                     throw new Error('Submission failed');
                 }
             } catch (error) {
-                messageEl.textContent = 'Jokin meni pieleen. Yritä uudelleen.';
+                messageEl.textContent = 'Jotain meni pieleen. Ole hyvä ja yritä uudelleen.';
                 messageEl.className = 'form-message form-message--error';
                 submitBtn.disabled = false;
                 submitBtn.textContent = 'Ilmoittaudu';
