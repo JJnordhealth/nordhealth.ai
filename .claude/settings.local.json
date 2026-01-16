@@ -50,7 +50,8 @@
       "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Update logo link, remove header CTA, update copyright to 2026\")",
       "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Add x-default hreflang and language switcher to all pages\")",
       "Bash(git -C /home/jayjay/Code/nordhealth.ai checkout HEAD~1 -- index.html fi/index.html no/index.html dk/index.html)",
-      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Add /langtest for QA - language switcher and x-default hreflang\")"
+      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Add /langtest for QA - language switcher and x-default hreflang\")",
+      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Update copy: designed to take admin out of care\")"
     ]
   },
   "enableAllProjectMcpServers": true,
