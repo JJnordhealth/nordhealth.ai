@@ -524,11 +524,10 @@
 <body>
     <div class="page">
         <header class="header">
-            <a href="/fi/" class="logo" aria-label="Nordhealth - Etusivu">
+            <a href="https://nordhealth.com" class="logo" aria-label="Nordhealth - Vieraile pääsivustolla" target="_blank" rel="noopener noreferrer">
                 <img src="/assets/nordhealth-icon.svg" alt="" class="logo__icon" width="27" height="27">
                 <span class="logo__text">nordhealth</span>
             </a>
-            <a href="#waitlist-form" class="btn btn-primary">Ilmoittaudu</a>
         </header>
 
         <main class="main">
@@ -581,7 +580,7 @@
         </main>
 
         <footer class="footer">
-            <p class="footer-copyright">© 2025 Nordhealth</p>
+            <p class="footer-copyright">© 2026 Nordhealth</p>
             <nav class="footer-links" aria-label="Alatunnisteen linkit">
                 <a href="https://nordhealth.com/privacy/" class="footer-link" target="_blank" rel="noopener">Tietosuoja</a>
                 <a href="https://nordhealth.com/privacy/" class="footer-link" target="_blank" rel="noopener">Ehdot</a>
@@ -590,16 +589,6 @@
     </div>
 
     <script>
-        // Header button focus
-        document.querySelector('a[href="#waitlist-form"]').addEventListener('click', function(e) {
-            e.preventDefault();
-            const select = document.getElementById('profession');
-            if (select) {
-                select.focus();
-                select.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-        });
-
         // Form submission to HubSpot API
         document.getElementById('waitlist-form').addEventListener('submit', async function(e) {
             e.preventDefault();
