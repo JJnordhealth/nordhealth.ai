@@ -47,7 +47,8 @@
       "Bash(git -C /home/jayjay/Code/nordhealth.ai add _headers)",
       "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Add HSTS header for preload list\")",
       "Bash(git -C /home/jayjay/Code/nordhealth.ai add -A)",
-      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Update logo link, remove header CTA, update copyright to 2026\")"
+      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Update logo link, remove header CTA, update copyright to 2026\")",
+      "Bash(git -C /home/jayjay/Code/nordhealth.ai commit -m \"Add x-default hreflang and language switcher to all pages\")"
     ]
   },
   "enableAllProjectMcpServers": true,
