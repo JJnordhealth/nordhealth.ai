@@ -21,7 +21,6 @@
 
     <!-- Canonical URL -->
     <link rel="canonical" href="https://nordhealth.ai/dk/">
-    <link rel="alternate" hreflang="x-default" href="https://nordhealth.ai/">
     <link rel="alternate" hreflang="en" href="https://nordhealth.ai/">
     <link rel="alternate" hreflang="fi" href="https://nordhealth.ai/fi/">
     <link rel="alternate" hreflang="da" href="https://nordhealth.ai/dk/">
@@ -120,50 +119,6 @@
             font-weight: 800;
             color: var(--color-dark);
             line-height: 1.43;
-        }
-
-        /* Language Switcher */
-        .lang-switcher {
-            position: relative;
-            display: inline-flex;
-            align-items: center;
-        }
-
-        .lang-switcher__select {
-            appearance: none;
-            -webkit-appearance: none;
-            -moz-appearance: none;
-            font-family: var(--font-body);
-            font-size: clamp(13px, 1vw, 14px);
-            font-weight: 500;
-            color: var(--color-dark);
-            background-color: transparent;
-            border: 1px solid rgba(53, 89, 199, 0.3);
-            border-radius: 6px;
-            padding: 6px 28px 6px 10px;
-            cursor: pointer;
-            transition: all 0.2s ease;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='%230C1A3D' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
-            background-repeat: no-repeat;
-            background-position: right 10px center;
-            background-size: 8px;
-        }
-
-        .lang-switcher__select:hover {
-            border-color: var(--color-primary);
-            background-color: rgba(255, 255, 255, 0.5);
-        }
-
-        .lang-switcher__select:focus {
-            outline: none;
-            border-color: var(--color-primary);
-            box-shadow: 0 0 0 2px rgba(53, 89, 199, 0.15);
-        }
-
-        .lang-switcher__select option {
-            font-family: var(--font-body);
-            color: var(--color-dark);
-            background-color: var(--color-white);
         }
 
         /* Buttons */
@@ -573,14 +528,6 @@
                 <img src="/assets/nordhealth-icon.svg" alt="" class="logo__icon" width="27" height="27">
                 <span class="logo__text">nordhealth</span>
             </a>
-            <nav class="lang-switcher" aria-label="Sprogvalg">
-                <select class="lang-switcher__select" aria-label="Vælg sprog" onchange="if(this.value) window.location.href=this.value">
-                    <option value="/">English</option>
-                    <option value="/fi/">Suomi</option>
-                    <option value="/no/">Norsk</option>
-                    <option value="/dk/" selected>Dansk</option>
-                </select>
-            </nav>
         </header>
 
         <main class="main">
