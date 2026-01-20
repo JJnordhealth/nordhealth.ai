@@ -592,37 +592,6 @@
 
             <form id="waitlist-form" class="waitlist-form" novalidate>
                 <div class="form-group">
-                    <label for="profession" class="visually-hidden">Vælg dit erhverv</label>
-                    <select id="profession" name="profession" required>
-                        <option value="" disabled selected>Vælg dit erhverv*</option>
-                        <option value="GP (General Practice)">GP (General Practice)</option>
-                        <option value="Psychiatry">Psychiatry</option>
-                        <option value="Psychology">Psychology</option>
-                        <option value="Psychotherapy">Psychotherapy</option>
-                        <option value="Physiotherapy">Physiotherapy</option>
-                        <option value="Speech Therapy">Speech Therapy</option>
-                        <option disabled>─────────────────</option>
-                        <option value="Acupuncture">Acupuncture</option>
-                        <option value="Administration">Administration</option>
-                        <option value="Alternative Therapy">Alternative Therapy</option>
-                        <option value="Audiopedagog">Audiopedagog</option>
-                        <option value="Chiropractic">Chiropractic</option>
-                        <option value="Manual Therapy">Manual Therapy</option>
-                        <option value="Massage Therapy">Massage Therapy</option>
-                        <option value="Muscle Therapy">Muscle Therapy</option>
-                        <option value="Naprapathy">Naprapathy</option>
-                        <option value="Nurse">Nurse</option>
-                        <option value="Nutritional Therapy">Nutritional Therapy</option>
-                        <option value="Occupational Therapy">Occupational Therapy</option>
-                        <option value="Osteopathy">Osteopathy</option>
-                        <option value="Pedagogy">Pedagogy</option>
-                        <option value="Personal Trainer">Personal Trainer</option>
-                        <option value="Podiatry">Podiatry</option>
-                        <option value="Social Work">Social Work</option>
-                        <option value="Other">Other</option>
-                    </select>
-                </div>
-                <div class="form-group">
                     <label for="email" class="visually-hidden">E-mailadresse</label>
                     <input type="email" id="email" name="email" placeholder="E-mail*" required>
                 </div>
@@ -649,15 +618,9 @@
             const form = e.target;
             const submitBtn = form.querySelector('.form-submit');
             const messageEl = document.getElementById('form-message');
-            const profession = document.getElementById('profession').value;
             const email = document.getElementById('email').value;
 
             // Validate
-            if (!profession) {
-                messageEl.textContent = 'Vælg venligst dit erhverv.';
-                messageEl.className = 'form-message form-message--error';
-                return;
-            }
             if (!email || !email.includes('@')) {
                 messageEl.textContent = 'Indtast venligst en gyldig e-mailadresse.';
                 messageEl.className = 'form-message form-message--error';
@@ -678,8 +641,7 @@
                     },
                     body: JSON.stringify({
                         fields: [
-                            { name: 'email', value: email },
-                            { name: 'profession', value: profession }
+                            { name: 'email', value: email }
                         ],
                         context: {
                             pageUri: window.location.href,
