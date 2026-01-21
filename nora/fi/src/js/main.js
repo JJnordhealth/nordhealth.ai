@@ -331,11 +331,11 @@ const indicator = document.querySelector(".active-indicator");
 const heroImg = document.querySelector(".hero-img");
 
 const images = [
-  "./assets/images/Nora_hero_asset_1_General_Practice_FI.png",
-  "./assets/images/Nora_hero_asset_1_Psychotherapists_FI.png",
-  "./assets/images/Nora_hero_asset_1_Speech therapists_FI.png",
-  "./assets/images/Nora_hero_asset_1_Physiotherapists_FI.png",
-  "./assets/images/Nora_hero_asset_1_General_Practice_FI.png",
+  "/nora/fi/assets/images/Nora_hero_asset_1_General_Practice_FI.png",
+  "/nora/fi/assets/images/Nora_hero_asset_1_Psychotherapists_FI.png",
+  "/nora/fi/assets/images/Nora_hero_asset_1_Speech therapists_FI.png",
+  "/nora/fi/assets/images/Nora_hero_asset_1_Physiotherapists_FI.png",
+  "/nora/fi/assets/images/Nora_hero_asset_1_General_Practice_FI.png",
 ];
 
 let activeTab = document.querySelector(".role-tab.active");
@@ -398,20 +398,20 @@ window.addEventListener("scroll", () => {
   const footerTop = footer.getBoundingClientRect().top;
   const windowHeight = window.innerHeight;
   const footerHeight = footer.offsetHeight;
-  
-  const transitionStart = windowHeight; 
-  const transitionEnd = -footerHeight; 
+
+  const transitionStart = windowHeight;
+  const transitionEnd = -footerHeight;
   const transitionRange = transitionStart - transitionEnd;
-  
+
   let scrollProgress = 0;
-  
+
   if (footerTop < transitionStart && footerTop > transitionEnd) {
     scrollProgress = 1 - (footerTop - transitionEnd) / transitionRange;
     scrollProgress = Math.max(0, Math.min(1, scrollProgress));
   } else if (footerTop <= transitionEnd) {
     scrollProgress = 1;
   }
-  
+
   if (scrollProgress > 0) {
     footer.style.setProperty("--scroll-progress", scrollProgress);
     footerContainer.classList.add("footer-revealed");
@@ -431,8 +431,11 @@ const navActions = document.querySelector(".nav-actions");
 
 if (navBurger && navActions) {
   navBurger.addEventListener("click", () => {
+    const isActive = navActions.classList.contains("active");
     navBurger.classList.toggle("active");
     navActions.classList.toggle("active");
+    // Lock/unlock body scroll when menu opens/closes
+    document.body.style.overflow = isActive ? "" : "hidden";
   });
 
   // Close menu when clicking a link (except demo buttons)
@@ -440,13 +443,14 @@ if (navBurger && navActions) {
     item.addEventListener("click", () => {
       navBurger.classList.remove("active");
       navActions.classList.remove("active");
+      document.body.style.overflow = "";
     });
   });
 }
 
 // Demo Modal with Lazy-loaded HubSpot Form
 const demoModal = document.getElementById("demoModal");
-const demoButtons = document.querySelectorAll(".btn-secondary");
+const demoButtons = document.querySelectorAll(".btn-secondary, .btn-demo-trigger");
 const modalClose = document.querySelector(".modal-close");
 let hsScriptLoaded = false;
 
