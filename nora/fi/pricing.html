@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pricing - Nordhealth Nora</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/images/favicon.svg" />
+    <link rel="stylesheet" href="src/css/styles.css" />
+  </head>
+
+  <body class="pricing-page">
+    <!-- Navigation -->
+    <nav class="nav nav-light">
+      <div class="nav-container">
+        <div class="nav-logo">
+          <a href="index.html">
+            <img
+              src="./assets/images/nordhealth-nora-light.svg"
+              alt="Nordhealth Nora"
+              class="logo-img"
+            />
+          </a>
+        </div>
+        <div class="nav-actions">
+          <a href="pricing.html" class="nav-link active">Hinnat</a>
+          <button class="btn-secondary">
+            <span>Varaa esittely</span>
+          </button>
+          <a href="https://system.nordhealth.ai/signup" target="_blank" class="btn-primary">Kokeile ilmaiseksi</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Pricing Header -->
+    <section class="pricing-header">
+      <div class="pricing-header-container">
+        <h1 class="pricing-title">Valitse sinulle sopiva hintapaketti</h1>
+        <p class="pricing-subtitle">
+          Valitse kahdesta eri paketista ja valinnaisista lisätuotteista – aloittaminen on helppoa.
+        </p>
+      </div>
+    </section>
+
+    <!-- Pricing Cards -->
+    <section class="pricing-cards">
+      <div class="pricing-cards-container">
+        <!-- Pricing Card 1 - White (Monthly) -->
+        <div class="pricing-card pricing-card-white">
+          <div class="pricing-card-header">
+            <span class="pricing-card-badge">Kuukausittain</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="price-old">Aiemmin 89 € / kk</span>
+            <span class="price-amount">49 €</span>
+            <span class="price-period">/ kk (ei sis. alv)</span>
+          </div>
+          <div class="pricing-card-info">
+            <p>14 päivän ilmainen kokeilujakso</p>
+            <p class="pricing-validity">voimassa 28.2.2026 saakka</p>
+          </div>
+          <a href="https://system.nordhealth.ai/signup" target="_blank" class="btn-card-cta">Kokeile ilmaiseksi</a>
+        </div>
+
+        <!-- Pricing Card 2 - Blue (Annual - Featured) -->
+        <div class="pricing-card pricing-card-blue pricing-card-featured">
+          <div class="pricing-card-header">
+            <span class="pricing-card-badge">Vuosittain</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="price-old">Aiemmin 75 € / kk</span>
+            <span class="price-amount">39 €</span>
+            <span class="price-period">/ kk (ei sis. alv)</span>
+            <span class="price-annual">vuosiveloitus 468 €</span>
+          </div>
+          <div class="pricing-card-info">
+            <p>14 päivän ilmainen kokeilujakso</p>
+            <p class="pricing-validity">voimassa 28.2.2026 asti</p>
+          </div>
+          <a href="https://system.nordhealth.ai/signup" target="_blank" class="btn-card-cta">Kokeile ilmaiseksi</a>
+        </div>
+
+        <!-- Pricing Card 3 - White (Multi-user) -->
+        <div class="pricing-card pricing-card-white">
+          <div class="pricing-card-header">
+            <span class="pricing-card-badge">Usean käyttäjän</span>
+          </div>
+          <div class="pricing-card-price">
+            <span class="price-amount">Räätälöity hinta</span>
+          </div>
+          <div class="pricing-card-info">
+            <p>Ota yhteyttä keskustellaksesi räätälöidystä hinnoittelusta</p>
+          </div>
+          <button class="btn-card-cta">Ota yhteyttä myyntiin</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trial Banner -->
+    <section class="pricing-trial-banner">
+      <h2>14 päivää ilmaiseksi + 20 %<br>alennus vuositilauksesta</h2>
+    </section>
+
+<!--
+    Feature Comparison Table - COMMENTED OUT FOR NOW
+    <section class="pricing-table-section">
+      <div class="price-comparison-wrapper">
+        [Header Row]
+        <div class="price-comparison-row header">
+          <div class="price-comparison-cell"></div>
+          <div class="price-comparison-cell price-package-name">Prispakke #1</div>
+          <div class="price-comparison-cell active price-package-name">Prispakke #2</div>
+        </div>
+
+        [CTA Row (under header)]
+        <div class="price-comparison-row sub-header">
+          <div class="price-comparison-cell"></div>
+          <div class="price-comparison-cell cta"><a href="#" class="cta-link">Kontakt salg <svg class="arrow-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 17L14.5 10L7.5 3" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div>
+          <div class="price-comparison-cell active cta"><a href="#" class="cta-link">Kontakt salg <svg class="arrow-icon" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 17L14.5 10L7.5 3" stroke="currentColor" stroke-width="2" fill="none"/></svg></a></div>
+        </div>
+
+        [Feature Rows]
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Aspit Meet</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Behandlernettverk.no</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Digipost</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">EHF-faktura</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">E-resept</span></div>
+          <div class="price-comparison-cell"><span class="icon-close"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m12.1087 10.005 7.8867 7.8866-2.1087 2.1085-7.8866-7.8867-7.89154 7.8916-2.10356422-2.1036 7.89153422-7.8915-7.89653-7.89664 2.1137-2.11326 7.8915 7.90132 7.8864-7.89650372 2.1085 2.10861372z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Exorlive</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Fürst Forum</span></div>
+          <div class="price-comparison-cell"><span class="icon-close"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m12.1087 10.005 7.8867 7.8866-2.1087 2.1085-7.8866-7.8867-7.89154 7.8916-2.10356422-2.1036 7.89153422-7.8915-7.89653-7.89664 2.1137-2.11326 7.8915 7.90132 7.8864-7.89650372 2.1085 2.10861372z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Fiken</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">MediPay</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Microlog</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Nets</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Skannermodul</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Tripletex</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+        <div class="price-comparison-row table-row">
+          <div class="price-comparison-cell"><span class="feature-name">Visma eAccounting</span></div>
+          <div class="price-comparison-cell"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+          <div class="price-comparison-cell active"><span class="icon-check"><svg viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg"><path d="m13.3 6.38 1.49 1.33-5.32 5.95c-.18.21-.44.33-.72.33 0 0-.02 0-.03 0-.26 0-.52-.1-.71-.29l-2.86-2.86 1.41-1.41 2.12 2.12 4.61-5.17zm6.7 3.62c0 5.51-4.49 10-10 10s-10-4.49-10-10 4.49-10 10-10 10 4.49 10 10zm-2 0c0-4.41-3.59-8-8-8s-8 3.59-8 8 3.59 8 8 8 8-3.59 8-8z" fill="currentColor"/></svg></span></div>
+        </div>
+
+      </div>
+
+      [Table Note]
+      <p class="pricing-table-note">Pris per utgående faktura: kr 4,99</p>
+    </section>
+    END COMMENTED OUT SECTION
+-->
+
+    <!-- Footer -->
+    <footer class="footer" id="footer" style="background-color: rgb(12, 26, 61); padding: 96px 142px 48px; min-height: auto;">
+        <div style="max-width: 1156px; margin: 0 auto; display: flex; flex-direction: column; align-items: center;">
+
+          <!-- Stats Section -->
+          <div style="width: 100%; margin-bottom: 80px;">
+            <h2 style="color: #fff; font-size: 32px; font-weight: 600; text-align: center; margin: 0 0 48px 0;">Pysy läsnä potilaan kanssa</h2>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; text-align: center;">
+              <div>
+                <div style="color: #fff; font-size: 32px; font-weight: 600; margin-bottom: 8px;">4 h+</div>
+                <div style="color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 300; line-height: 1.5;">Aikaa takaisin joka viikko</div>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 32px; font-weight: 600; margin-bottom: 8px;">8 000+</div>
+                <div style="color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 300; line-height: 1.5;">Tiedostoja lisätään viikoittain Reflective Spaceen</div>
+              </div>
+              <div>
+                <div style="color: #fff; font-size: 32px; font-weight: 600; margin-bottom: 8px;">Muistiinpanojen laatu</div>
+                <div style="color: rgba(255,255,255,0.7); font-size: 15px; font-weight: 300; line-height: 1.5;">Nordhealth Nora -käyttäjien eniten arvostama</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Divider -->
+          <div style="width: 100%; height: 1px; background: rgba(255,255,255,0.12); margin-bottom: 48px;"></div>
+
+          <!-- Logo & Links -->
+          <div style="width: 100%; display: flex; justify-content: space-between; align-items: center;">
+            <a href="index.html">
+              <img src="./assets/images/nordhealth-nora-white.svg" alt="Nordhealth Nora" style="height: 32px; width: auto;">
+            </a>
+            <div style="display: flex; align-items: center; gap: 24px;">
+              <span style="color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300;">© 2026 Nordhealth</span>
+              <a href="privacy.html" style="color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300; text-decoration: none;">Tietosuoja</a>
+              <a href="#" style="color: rgba(255,255,255,0.6); font-size: 14px; font-weight: 300; text-decoration: none;">Käyttöehdot</a>
+            </div>
+          </div>
+
+        </div>
+    </footer>
+  </body>
+</html>
