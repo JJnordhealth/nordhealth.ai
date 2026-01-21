@@ -398,20 +398,20 @@ window.addEventListener("scroll", () => {
   const footerTop = footer.getBoundingClientRect().top;
   const windowHeight = window.innerHeight;
   const footerHeight = footer.offsetHeight;
-
-  const transitionStart = windowHeight;
-  const transitionEnd = -footerHeight;
+  
+  const transitionStart = windowHeight; 
+  const transitionEnd = -footerHeight; 
   const transitionRange = transitionStart - transitionEnd;
-
+  
   let scrollProgress = 0;
-
+  
   if (footerTop < transitionStart && footerTop > transitionEnd) {
     scrollProgress = 1 - (footerTop - transitionEnd) / transitionRange;
     scrollProgress = Math.max(0, Math.min(1, scrollProgress));
   } else if (footerTop <= transitionEnd) {
     scrollProgress = 1;
   }
-
+  
   if (scrollProgress > 0) {
     footer.style.setProperty("--scroll-progress", scrollProgress);
     footerContainer.classList.add("footer-revealed");
